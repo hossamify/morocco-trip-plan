@@ -363,8 +363,9 @@
     .stop-footer {
       margin: 8px 0 0 36px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 6px 14px;
       font-size: 11.5px;
     }
 
@@ -662,7 +663,11 @@
         area: "Old Medina & Avenue Souika, Rabat",
         lat: 34.0238, lng: -6.8361,
         desc: "Traditional à la carte Moroccan meal (lamb tagine with prunes, preserved-lemon chicken tagine, couscous, pastilla, or grilled skewers), followed by hot sfenj doughnuts and fresh sugarcane juice with ginger along Avenue Souika.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Riad+Kalaa+Rabat"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Riad+Kalaa+Rabat",
+        contacts: [
+          { label: "Riad Kalaa: +212 537 20 20 28", href: "tel:+212537202028" },
+          { label: "Libération: +212 537 73 85 15", href: "tel:+212537738515" }
+        ]
       },
       {
         id: "s5", day: "day1", dayTitle: "Sunday, Dec 20 — Rabat Arrival & Royal Symphony",
@@ -680,7 +685,7 @@
         desc: "Maestro Oleg Reshetkin and the Orchestre Symphonique Royal performing inside Zaha Hadid's Grand Théâtre de Rabat (doors open at 18:00; arriving around 19:20 leaves time to explore the interior).",
         gmaps: "https://www.google.com/maps/search/?api=1&query=34.02589948585977,-6.815088743983097",
         link: "https://events.ma/en/theatre-royal-de-rabat/osr-19-10-26",
-        linkText: "Concert Tickets"
+        linkText: "Book Concert Tickets (200 MAD)"
       },
 
       // MONDAY, DEC 21 — RABAT & SALÉ
@@ -690,7 +695,10 @@
         area: "18 Rue Gaza, Quartier Hassan",
         lat: 34.0182, lng: -6.8312,
         desc: "Two minutes from Place Al-Joulane. Traditional F'tour Beldi with harcha, msemen, melwiya, amlou, fresh jben cheese, honey, mint tea, and sizzling eggs with khliî.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=The+Kitch+18+Rue+Gaza+Rabat"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=The+Kitch+18+Rue+Gaza+Rabat",
+        contacts: [
+          { label: "Call / WhatsApp: +212 602 99 61 41", href: "tel:+212602996141" }
+        ]
       },
       {
         id: "s8", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
@@ -722,7 +730,11 @@
         area: "39 Av. Youssef Ben Tachfine / 9 Rue de Baghdad, Hassan",
         lat: 34.0185, lng: -6.8248,
         desc: "Authentic à la carte Moroccan kitchen known for Royal Chicken Rfissa with lentils and shredded msemen, slow-cooked Tanjia, Chicken Pastilla, and beef or lemon-olive chicken tagines.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Kasr+Al+Assil+39+Avenue+Youssef+Ben+Tachfine+Rabat"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Kasr+Al+Assil+39+Avenue+Youssef+Ben+Tachfine+Rabat",
+        contacts: [
+          { label: "Kasr Al Assil: +212 661 30 99 52", href: "tel:+212661309952" },
+          { label: "Tajine Wa Tanjia: +212 687 27 22 33", href: "tel:+212687272233" }
+        ]
       },
       {
         id: "s12", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
@@ -762,7 +774,10 @@
         area: "Quai de Bouregreg, Rabat",
         lat: 34.0285, lng: -6.8318,
         desc: "Step directly off the river boat onto the upper deck of the vintage wooden ship moored beneath the illuminated Kasbah walls.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Le+Dhow+Rabat"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Le+Dhow+Rabat",
+        contacts: [
+          { label: "Reserve Lounge: +212 537 70 23 02", href: "tel:+212537702302" }
+        ]
       },
       {
         id: "s17", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
@@ -770,7 +785,11 @@
         area: "23 Rue Moulay Brahim, Old Medina",
         lat: 34.0262, lng: -6.8375,
         desc: "Intimate 18th-century Medina house serving à la carte Rbati Chicken & Almond Pastilla, fine-semolina couscous, and slow-braised lamb shank with plums.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Dar+Zaki+Medina+Rabat"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Dar+Zaki+Medina+Rabat",
+        contacts: [
+          { label: "Reserve Table: +212 666 95 59 20", href: "tel:+212666955920" },
+          { label: "WhatsApp Dar Zaki", href: "https://wa.me/212666955920" }
+        ]
       },
 
       // TUESDAY, DEC 22 — CASABLANCA
@@ -782,7 +801,7 @@
         desc: "Take a 10-minute petit taxi or the L2 Tramway from Place Al-Joulane to Gare Rabat-Agdal and board Al Boraq #2009 at 09:27 (or Al Boraq #2013 at 10:27).",
         gmaps: "https://www.google.com/maps/search/?api=1&query=Gare+Rabat+Agdal",
         link: "https://www.oncf-voyages.ma",
-        linkText: "ONCF Al Boraq Tickets"
+        linkText: "Book Al Boraq #2009"
       },
       {
         id: "s18", day: "day3", dayTitle: "Tuesday, Dec 22 — Al Boraq to Casablanca, Coastline & Cinema Night",
@@ -798,7 +817,10 @@
         area: "Boulevard des Almohades, Casablanca",
         lat: 33.6027, lng: -7.6192,
         desc: "Sunny Andalusian garden tucked behind the 18th-century Portuguese sea bastion walls and cannons, serving Moroccan salads, tagines, and seafood pastilla.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=La+Sqala+Casablanca"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=La+Sqala+Casablanca",
+        contacts: [
+          { label: "Reserve Garden Table: +212 522 26 09 60", href: "tel:+212522260960" }
+        ]
       },
       {
         id: "s20", day: "day3", dayTitle: "Tuesday, Dec 22 — Al Boraq to Casablanca, Coastline & Cinema Night",
@@ -814,7 +836,11 @@
         area: "Phare d'El Hank, Casablanca",
         lat: 33.6095, lng: -7.6548,
         desc: "Oceanfront terrace perched on the rocks beneath the El Hank lighthouse for drinks and starters as the sun sets into the Atlantic at 17:32.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Le+Cabestan+Ocean+View+Casablanca"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Le+Cabestan+Ocean+View+Casablanca",
+        contacts: [
+          { label: "Le Cabestan: +212 522 39 11 90", href: "tel:+212522391190" },
+          { label: "Le Petit Rocher: +212 522 36 26 26", href: "tel:+212522362626" }
+        ]
       },
       {
         id: "s22", day: "day3", dayTitle: "Tuesday, Dec 22 — Al Boraq to Casablanca, Coastline & Cinema Night",
@@ -824,7 +850,10 @@
         desc: "Candlelit 1930s courtyard mansion with curved arches, brass lamps, and live piano music during the 18:30–20:15 dinner seating.",
         gmaps: "https://www.google.com/maps/search/?api=1&query=Ricks+Cafe+Casablanca",
         link: "https://www.rickscafe.ma/en/reservation/",
-        linkText: "Table Reservation"
+        linkText: "Online Reservation",
+        contacts: [
+          { label: "Tel: +212 522 27 42 07", href: "tel:+212522274207" }
+        ]
       },
       {
         id: "s23", day: "day3", dayTitle: "Tuesday, Dec 22 — Al Boraq to Casablanca, Coastline & Cinema Night",
@@ -834,7 +863,10 @@
         desc: "Evening 4D E-Motion screening at Megarama Casablanca from 21:00 to 23:30.",
         gmaps: "https://www.google.com/maps/search/?api=1&query=Cinema+Megarama+Ain+Diab+Casablanca",
         link: "https://casablanca.megarama.ma/#showsession?id=emsm059800342805",
-        linkText: "21:00 Session"
+        linkText: "Book 21:00 4D Tickets",
+        contacts: [
+          { label: "Tel: +212 522 79 88 88", href: "tel:+212522798888" }
+        ]
       },
       {
         id: "s24", day: "day3", dayTitle: "Tuesday, Dec 22 — Al Boraq to Casablanca, Coastline & Cinema Night",
@@ -902,7 +934,11 @@
         area: "58 Rue Dar Baroud, Tangier Medina",
         lat: 35.7852, lng: -5.8105,
         desc: "Six minutes on foot up from the Marina into the lower Medina. Traditional Moroccan kitchen serving tagines, couscous, pastilla, and charcoal grills.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Kebdani+Tangier"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Kebdani+Tangier",
+        contacts: [
+          { label: "Call / WhatsApp: +212 680 71 45 09", href: "tel:+212680714509" },
+          { label: "WhatsApp Kebdani", href: "https://wa.me/212680714509" }
+        ]
       },
 
       // THURSDAY, DEC 24 — TANGIER COAST
@@ -920,7 +956,10 @@
         area: "Rond-Point de Rmilat, Avenue Mokhtar Gazoulit",
         lat: 35.7892, lng: -5.8548,
         desc: "Situated right at the Rmilat roundabout at the entrance to Parc Perdicaris. Park here for morning breakfast and pastries before walking into the forest.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Cafe+Le+Mirage+Rmilat+Tangier"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Cafe+Le+Mirage+Rmilat+Tangier",
+        contacts: [
+          { label: "Tel: +212 539 37 73 77", href: "tel:+212539377377" }
+        ]
       },
       {
         id: "s33", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
@@ -960,7 +999,12 @@
         area: "Bab Kasbah & Medina, Tangier",
         lat: 35.7868, lng: -5.8142,
         desc: "Ten minutes from Café Hafa into the Kasbah and Medina: choose between charcoal-grilled skewers and tagines at Chez Hassan Bab Kasbah, rooftop dining at Restaurant Al Maimouni, or El Morocco Club / La Muralla / Aux 3 Portes.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Chez+Hassan+Bab+Kasbah+Tangier"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Chez+Hassan+Bab+Kasbah+Tangier",
+        contacts: [
+          { label: "Chez Hassan: +212 613 76 92 93", href: "tel:+212613769293" },
+          { label: "Al Maimouni: +212 774 26 79 47", href: "tel:+212774267947" },
+          { label: "El Morocco Club: +212 666 21 68 22", href: "tel:+212666216822" }
+        ]
       },
       {
         id: "s38", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
@@ -1002,7 +1046,11 @@
         area: "5 Rue El Kharrazin / Bab El Ain, Chefchaouen",
         lat: 35.1695, lng: -5.2628,
         desc: "Step out of Jumu'ah prayer for traditional Friday Couscous, beef mrouzia tagine with raisins, kefta-egg tagine, chicken pastilla, and local goat yogurt drizzled with date and carob syrup.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Beldi+Bab+Ssour+Chefchaouen"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Beldi+Bab+Ssour+Chefchaouen",
+        contacts: [
+          { label: "Beldi Bab Ssour: +212 660 26 11 28", href: "tel:+212660261128" },
+          { label: "WhatsApp Bab Ssour", href: "https://wa.me/212660261128" }
+        ]
       },
       {
         id: "s42", day: "day6", dayTitle: "Friday, Dec 25 — Chefchaouen & Jumu'ah Prayer",
@@ -1052,7 +1100,11 @@
         area: "24 Rue Es-Siaghine / 8 Rue de la Kasbah",
         lat: 35.7836, lng: -5.8109,
         desc: "Midday Moroccan meal in the Medina or at the Kasbah gate, two minutes on foot from Atelier 15.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Al+Maimouni+Tangier"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Al+Maimouni+Tangier",
+        contacts: [
+          { label: "Al Maimouni: +212 774 26 79 47", href: "tel:+212774267947" },
+          { label: "Chez Hassan: +212 613 76 92 93", href: "tel:+212613769293" }
+        ]
       },
       {
         id: "s47b", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
@@ -1062,7 +1114,10 @@
         desc: "A 1h30 hands-on zellige tilework, painting, or pottery session in the Old Medina where each person creates and leaves with their own handcrafted piece.",
         gmaps: "https://www.google.com/maps/search/?api=1&query=Atelier+15+Rue+El+Jadida+Tangier",
         link: "https://wa.me/212606727012",
-        linkText: "WhatsApp Booking (+212 606-727012)"
+        linkText: "WhatsApp Booking (+212 606 72 70 12)",
+        contacts: [
+          { label: "Call: +212 606 72 70 12", href: "tel:+212606727012" }
+        ]
       },
       {
         id: "s48", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
@@ -1078,7 +1133,11 @@
         area: "Kasbah Ramparts, Tangier",
         lat: 35.7890, lng: -5.8122,
         desc: "Take in panoramic views over the Bay of Tangier from the high rampart terrace of Le Salon Bleu before sunset, and stroll three minutes to Macondo's rooftop terrace through the 17:19 sunset.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=Le+Salon+Bleu+Tangier"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Le+Salon+Bleu+Tangier",
+        contacts: [
+          { label: "Salon Bleu: +212 539 93 54 03", href: "tel:+212539935403" },
+          { label: "Mobile: +212 662 11 27 24", href: "tel:+212662112724" }
+        ]
       },
       {
         id: "s50", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
@@ -1086,7 +1145,10 @@
         area: "Place du Tabor, Kasbah",
         lat: 35.7882, lng: -5.8138,
         desc: "Final evening dinner in the historic Kasbah quarter.",
-        gmaps: "https://www.google.com/maps/search/?api=1&query=El+Morocco+Club+Tangier"
+        gmaps: "https://www.google.com/maps/search/?api=1&query=El+Morocco+Club+Tangier",
+        contacts: [
+          { label: "El Morocco Club: +212 666 21 68 22", href: "tel:+212666216822" }
+        ]
       },
 
       // SUNDAY, DEC 27 — RETURN TO RABAT AIRPORT
@@ -1201,6 +1263,16 @@
                   ? `<a href="${s.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${s.linkText} ↗</a>`
                   : ""
               }
+              ${
+                s.contacts
+                  ? s.contacts
+                      .map(
+                        (c) =>
+                          `<a href="${c.href}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${c.label}</a>`
+                      )
+                      .join("")
+                  : ""
+              }
             </div>
           </article>
         `;
@@ -1219,7 +1291,15 @@
             <div class="p-meta mono">Stop ${displayNum} • ${s.time}</div>
             <h4>${s.title}</h4>
             <p>${s.desc}</p>
-            <a href="${s.gmaps}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+            <div style="display:flex;flex-wrap:wrap;gap:6px 12px;">
+              <a href="${s.gmaps}" target="_blank" rel="noopener">Directions ↗</a>
+              ${s.link ? `<a href="${s.link}" target="_blank" rel="noopener">${s.linkText} ↗</a>` : ""}
+              ${
+                s.contacts
+                  ? s.contacts.map((c) => `<a href="${c.href}" target="_blank" rel="noopener">${c.label}</a>`).join("")
+                  : ""
+              }
+            </div>
           </div>
         `);
         m.on("click", () => selectStop(s.id, true));
