@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morocco Trip Plan — December 20–27, 2026</title>
+  <script>
+    (() => {
+      document.documentElement.setAttribute("data-theme", "light");
+    })();
+  </script>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono {
+      font-family: Consolas, "Courier New", Courier, monospace;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--cp-surface);
+      border-bottom: 1px solid var(--cp-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--cp-text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--cp-text-muted);
+    }
+
+    /* Day Navigation Bar */
+    .day-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .day-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 0.625rem;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: max-content;
+    }
+
+    .day-tab:hover {
+      background: var(--cp-surface-soft);
+    }
+
+    .day-tab.active {
+      background: var(--cp-accent-soft);
+      border-color: var(--cp-accent);
+    }
+
+    .day-tab .d-top {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cp-text);
+    }
+
+    .day-tab.active .d-top {
+      color: var(--cp-accent);
+    }
+
+    .day-tab .d-sub {
+      font-size: 11px;
+      color: var(--cp-text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      background: var(--cp-surface);
+      color: var(--cp-text-muted);
+      border: 1px solid var(--cp-border);
+      border-radius: 0.625rem;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--cp-text);
+      border-color: var(--cp-border-strong);
+      background: var(--cp-surface-soft);
+    }
+
+    /* Workspace Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: 52% 48%;
+      }
+    }
+
+    /* Left Panel */
+    .sidebar {
+      background: var(--cp-bg);
+      border-right: 1px solid var(--cp-border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .day-summary-bar {
+      background: var(--cp-bg-elevated);
+      border-bottom: 1px solid var(--cp-border);
+      padding: 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .day-summary-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .day-summary-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--cp-text);
+    }
+
+    .day-summary-city {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cp-accent);
+    }
+
+    .day-summary-times {
+      font-size: 12px;
+      color: var(--cp-text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Scrollable Timeline */
+    .timeline-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px 36px;
+    }
+
+    .group-header {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cp-text-muted);
+      margin: 24px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--cp-border);
+    }
+
+    .group-header:first-child {
+      margin-top: 0;
+    }
+
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stop-card {
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .stop-card:hover {
+      border-color: var(--cp-border-strong);
+    }
+
+    .stop-card.active {
+      border-color: var(--cp-accent);
+      background: var(--cp-bg-elevated);
+      box-shadow: 0 0 0 2px var(--cp-highlight);
+    }
+
+    .stop-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stop-heading-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stop-index {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--cp-surface-soft);
+      border: 1px solid var(--cp-border-strong);
+      color: var(--cp-text);
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .stop-card.active .stop-index {
+      background: var(--cp-accent);
+      border-color: var(--cp-accent);
+      color: var(--cp-accent-fg);
+    }
+
+    .stop-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stop-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cp-text);
+      line-height: 1.3;
+    }
+
+    .stop-area {
+      font-size: 11.5px;
+      color: var(--cp-text-soft);
+    }
+
+    .stop-time {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--cp-text-muted);
+      background: var(--cp-surface-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stop-card.active .stop-time {
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent);
+    }
+
+    .stop-body {
+      font-size: 12.5px;
+      color: var(--cp-text-muted);
+      line-height: 1.5;
+      margin: 8px 0 0 36px;
+    }
+
+    .stop-footer {
+      margin: 8px 0 0 36px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11.5px;
+    }
+
+    .stop-footer a {
+      color: var(--cp-link);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .stop-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Bottom Stepper Bar in Sidebar */
+    .sidebar-footer {
+      background: var(--cp-surface);
+      border-top: 1px solid var(--cp-border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--cp-text-muted);
+      flex-shrink: 0;
+    }
+
+    .stepper-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Map Area */
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      background: var(--cp-bg);
+    }
+
+    .leaflet-tile-pane {
+      filter: saturate(0.85) contrast(0.96);
+    }
+
+    /* City Quick-Jump Pills on Map */
+    .city-jumps {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 500;
+      display: flex;
+      gap: 6px;
+      background: var(--cp-panel-strong);
+      border: 1px solid var(--cp-border);
+      padding: 6px;
+      border-radius: 0.625rem;
+    }
+
+    /* Map Marker Pin */
+    .map-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      border: 2px solid var(--cp-accent);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 11px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .map-dot.active-dot {
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+      transform: scale(1.22);
+    }
+
+    /* Map Popup */
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: var(--cp-surface) !important;
+      color: var(--cp-text) !important;
+      border: 1px solid var(--cp-border);
+      border-radius: 12px !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .clean-popup {
+      font-family: "Segoe UI", Aptos, Calibri, sans-serif;
+      padding: 2px;
+    }
+
+    .clean-popup .p-meta {
+      font-size: 11px;
+      color: var(--cp-accent);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .clean-popup h4 {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--cp-text);
+    }
+
+    .clean-popup p {
+      font-size: 12px;
+      color: var(--cp-text-muted);
+      line-height: 1.45;
+      margin: 0 0 8px;
+    }
+
+    .clean-popup a {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--cp-link);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Morocco Trip Plan</h1>
+      <p>December 20–27, 2026</p>
+    </div>
+
+    <nav class="day-nav" id="dayNav">
+      <button class="day-tab active" data-day="all">
+        <span class="d-top">Overview</span>
+        <span class="d-sub">All 8 Days</span>
+      </button>
+      <button class="day-tab" data-day="day1">
+        <span class="d-top">Sun, Dec 20</span>
+        <span class="d-sub">Rabat</span>
+      </button>
+      <button class="day-tab" data-day="day2">
+        <span class="d-top">Mon, Dec 21</span>
+        <span class="d-sub">Rabat & Salé</span>
+      </button>
+      <button class="day-tab" data-day="day3">
+        <span class="d-top">Tue, Dec 22</span>
+        <span class="d-sub">Casablanca</span>
+      </button>
+      <button class="day-tab" data-day="day4">
+        <span class="d-top">Wed, Dec 23</span>
+        <span class="d-sub">Casa to Tangier</span>
+      </button>
+      <button class="day-tab" data-day="day5">
+        <span class="d-top">Thu, Dec 24</span>
+        <span class="d-sub">Tangier Coast</span>
+      </button>
+      <button class="day-tab" data-day="day6">
+        <span class="d-top">Fri, Dec 25</span>
+        <span class="d-sub">Chefchaouen</span>
+      </button>
+      <button class="day-tab" data-day="day7">
+        <span class="d-top">Sat, Dec 26</span>
+        <span class="d-sub">Tangier Medina</span>
+      </button>
+      <button class="day-tab" data-day="day8">
+        <span class="d-top">Sun, Dec 27</span>
+        <span class="d-sub">Return to Rabat</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="sidebar">
+      <div class="day-summary-bar" id="daySummaryBar">
+        <div class="day-summary-row">
+          <span class="day-summary-title" id="summaryTitle">Complete Route Overview</span>
+          <span class="day-summary-city" id="summaryCity">Rabat • Casablanca • Tangier • Chefchaouen</span>
+        </div>
+        <div class="day-summary-times mono" id="summaryTimes">
+          <span>Sunrise ~07:26</span>
+          <span>Dhuhr ~12:30</span>
+          <span>Asr ~15:04</span>
+          <span>Sunset ~17:25</span>
+        </div>
+      </div>
+
+      <div class="timeline-container" id="listScroll"></div>
+
+      <div class="sidebar-footer">
+        <span id="stopCounter">Showing all stops</span>
+        <div class="stepper-btns">
+          <button class="btn-ghost" id="btnPrev">Previous</button>
+          <button class="btn-ghost" id="btnNext">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="map-wrapper">
+      <div class="city-jumps">
+        <button class="btn-ghost" id="btnFit">Fit Route</button>
+        <button class="btn-ghost" data-jump="rabat">Rabat</button>
+        <button class="btn-ghost" data-jump="casa">Casablanca</button>
+        <button class="btn-ghost" data-jump="tangier">Tangier</button>
+        <button class="btn-ghost" data-jump="chef">Chefchaouen</button>
+      </div>
+      <div id="map"></div>
+    </div>
+  </main>
+
+  <script>
+    const DAY_META = {
+      all: {
+        title: "Complete Itinerary Overview",
+        city: "Rabat • Casablanca • Tangier • Chefchaouen",
+        times: ["Sunrise ~07:26", "Dhuhr ~12:30", "Asr ~15:04", "Sunset ~17:25"]
+      },
+      day1: {
+        title: "Sunday, December 20 — Arrival & Royal Symphony",
+        city: "Rabat",
+        times: ["Sunrise 07:25", "Dhuhr 12:30", "Asr 15:04", "Sunset 17:26"]
+      },
+      day2: {
+        title: "Monday, December 21 — Rabat Landmarks, Kasbah & Salé",
+        city: "Rabat & Salé",
+        times: ["Sunrise 07:26", "Dhuhr 12:31", "Asr 15:04", "Sunset 17:26"]
+      },
+      day3: {
+        title: "Tuesday, December 22 — Casablanca Coastline & Cinema Night",
+        city: "Casablanca",
+        times: ["Sunrise 07:28", "Dhuhr 12:34", "Asr 15:09", "Sunset 17:32"]
+      },
+      day4: {
+        title: "Wednesday, December 23 — Quartier Habous & Al Boraq to Tangier",
+        city: "Casablanca to Tangier",
+        times: ["Sunrise 07:29", "Dhuhr 12:35", "Al Boraq 15:00 / 16:00", "Sunset 17:18"]
+      },
+      day5: {
+        title: "Thursday, December 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
+        city: "Tangier Coast",
+        times: ["Sunrise 07:27", "Dhuhr 12:26", "Asr 14:57", "Sunset 17:18"]
+      },
+      day6: {
+        title: "Friday, December 25 — Chefchaouen & Jumu'ah at the Grand Mosque",
+        city: "Chefchaouen",
+        times: ["Sunrise 07:18", "Jumu'ah 12:25", "Asr 14:57", "Sunset 17:22"]
+      },
+      day7: {
+        title: "Saturday, December 26 — Grand Socco, Medina & Kasbah Sunset",
+        city: "Tangier Medina & Kasbah",
+        times: ["Sunrise 07:28", "Dhuhr 12:27", "Golden Hour 16:35", "Sunset 17:19"]
+      },
+      day8: {
+        title: "Sunday, December 27 — Morning Train to Rabat & Flight Home",
+        city: "Tangier to Rabat Airport",
+        times: ["Al Boraq 09:00–10:22", "Airport Bus 10:55–11:40", "Ryanair FR 163 14:05"]
+      }
+    };
+
+    const STOPS = [
+      // SUNDAY, DEC 20 — RABAT
+      {
+        id: "s1", day: "day1", dayTitle: "Sunday, Dec 20 — Rabat Arrival & Royal Symphony",
+        time: "13:40", title: "Rabat-Salé Airport (Ryanair FR 162) & Airport Bus",
+        area: "Rabat-Salé Airport (RBA)",
+        lat: 34.0515, lng: -6.7515,
+        desc: "Arrive from Dublin on Ryanair FR 162 and take the official ALSA Airport Express Bus (Line AE) outside the terminal directly to Gare Rabat Ville (35 minutes; a 40 MAD round-trip ticket covers your return on Dec 27).",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Rabat-Sale+Airport",
+        link: "https://www.alsa.ma/rabat/navette-aeroport-rabat",
+        linkText: "Bus Timetable"
+      },
+      {
+        id: "s2", day: "day1", dayTitle: "Sunday, Dec 20 — Rabat Arrival & Royal Symphony",
+        time: "15:10", title: "Gare Rabat Ville",
+        area: "Avenue Mohammed V, Rabat",
+        lat: 34.0166, lng: -6.8359,
+        desc: "Airport bus drop-off in central Rabat, a flat 7-minute walk from Place Al-Joulane.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Gare+Rabat+Ville"
+      },
+      {
+        id: "s3", day: "day1", dayTitle: "Sunday, Dec 20 — Rabat Arrival & Royal Symphony",
+        time: "15:25", title: "Check-In at Place Al-Joulane",
+        area: "Quartier Hassan, Rabat",
+        lat: 34.0189, lng: -6.8326,
+        desc: "Settle into the Airbnb, unpack, and freshen up before heading out for the evening.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Place+Al+Joulane+Rabat"
+      },
+      {
+        id: "s4", day: "day1", dayTitle: "Sunday, Dec 20 — Rabat Arrival & Royal Symphony",
+        time: "17:15", title: "Early Dinner at Riad Kalaa or Restaurant de la Libération",
+        area: "Old Medina & Avenue Souika, Rabat",
+        lat: 34.0238, lng: -6.8361,
+        desc: "Traditional à la carte Moroccan meal (lamb tagine with prunes, preserved-lemon chicken tagine, couscous, pastilla, or grilled skewers), followed by hot sfenj doughnuts and fresh sugarcane juice with ginger along Avenue Souika.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Riad+Kalaa+Rabat"
+      },
+      {
+        id: "s5", day: "day1", dayTitle: "Sunday, Dec 20 — Rabat Arrival & Royal Symphony",
+        time: "18:45", title: "Evening Walk Past Illuminated Hassan Tower",
+        area: "Boulevard Mohamed Lyazidi, Rabat",
+        lat: 34.0242, lng: -6.8225,
+        desc: "Stroll past the lit-up sandstone minaret overlooking the Bouregreg valley on the way down to the theatre.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Hassan+Tower+Rabat"
+      },
+      {
+        id: "s6", day: "day1", dayTitle: "Sunday, Dec 20 — Rabat Arrival & Royal Symphony",
+        time: "20:00", title: "Royal Symphony Orchestra at Théâtre Royal de Rabat",
+        area: "Vallée du Bouregreg, Rabat",
+        lat: 34.0259, lng: -6.8151,
+        desc: "Maestro Oleg Reshetkin and the Orchestre Symphonique Royal performing inside Zaha Hadid's Grand Théâtre de Rabat (doors open at 18:00; arriving around 19:20 leaves time to explore the interior).",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=34.02589948585977,-6.815088743983097",
+        link: "https://events.ma/en/theatre-royal-de-rabat/osr-19-10-26",
+        linkText: "Concert Tickets"
+      },
+
+      // MONDAY, DEC 21 — RABAT & SALÉ
+      {
+        id: "s7", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "08:30", title: "Moroccan Breakfast at The Kitch",
+        area: "18 Rue Gaza, Quartier Hassan",
+        lat: 34.0182, lng: -6.8312,
+        desc: "Two minutes from Place Al-Joulane. Traditional F'tour Beldi with harcha, msemen, melwiya, amlou, fresh jben cheese, honey, mint tea, and sizzling eggs with khliî.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=The+Kitch+18+Rue+Gaza+Rabat"
+      },
+      {
+        id: "s8", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "09:15", title: "Chellah Necropolis",
+        area: "Avenue Yacoub El Mansour, Rabat",
+        lat: 34.0072, lng: -6.8211,
+        desc: "Ancient Roman ruins of Sala Colonia enclosed within a 14th-century Marinid fortress, surrounded by fig and olive gardens and stork nests.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Chellah+Rabat"
+      },
+      {
+        id: "s9", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "10:45", title: "Mohammed VI Museum of Modern and Contemporary Art",
+        area: "2 Avenue Moulay Hassan, Rabat",
+        lat: 34.0175, lng: -6.8325,
+        desc: "Showcases modern Moroccan painting, sculpture, and photography inside a striking neo-Moorish gallery three minutes from Place Al-Joulane.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Mohammed+VI+Museum+of+Modern+and+Contemporary+Art+Rabat"
+      },
+      {
+        id: "s10", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "11:45", title: "Hassan Tower & Mausoleum of Mohammed V",
+        area: "Quartier Hassan, Rabat",
+        lat: 34.0242, lng: -6.8225,
+        desc: "Daylight visit to the 12th-century minaret, the esplanade of 348 columns, and the carved white-marble interior of the Mausoleum of Mohammed V.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Mausoleum+of+Mohammed+V+Rabat"
+      },
+      {
+        id: "s11", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "12:50", title: "Lunch at Kasr Al Assil or Tajine Wa Tanjia",
+        area: "39 Av. Youssef Ben Tachfine / 9 Rue de Baghdad, Hassan",
+        lat: 34.0185, lng: -6.8248,
+        desc: "Authentic à la carte Moroccan kitchen known for Royal Chicken Rfissa with lentils and shredded msemen, slow-cooked Tanjia, Chicken Pastilla, and beef or lemon-olive chicken tagines.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Kasr+Al+Assil+39+Avenue+Youssef+Ben+Tachfine+Rabat"
+      },
+      {
+        id: "s12", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "14:00", title: "Old Medina & Rue des Consuls",
+        area: "Ancienne Médina, Rabat",
+        lat: 34.0278, lng: -6.8342,
+        desc: "Walk north through the historic ambassadorial street shaded by woven reed roofs, lined with Rbati carpet weavers, brass lanterns, and leather workshops.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Rue+des+Consuls+Rabat"
+      },
+      {
+        id: "s13", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "14:25", title: "Jardins Andalous, Kasbah des Oudayas & Lighthouse Rocks",
+        area: "Kasbah des Oudayas, Rabat",
+        lat: 34.0329, lng: -6.8358,
+        desc: "Stroll through the walled Andalusian Gardens, the blue-and-white alleys of the 12th-century Kasbah, the ocean lookout platform, and the coastal rocks by the Rabat Lighthouse.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Kasbah+des+Oudayas+Rabat"
+      },
+      {
+        id: "s14", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "15:40", title: "Mint Tea at Café des Oudayas",
+        area: "Kasbah des Oudayas, Rabat",
+        lat: 34.0321, lng: -6.8350,
+        desc: "Open-air zellige terrace overlooking the Bouregreg river estuary and Salé, serving hot mint tea and almond gazelle horns.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Cafe+Maure+Oudayas+Rabat"
+      },
+      {
+        id: "s15", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "16:15", title: "Bouregreg Rowboat to Salé's 1341 Marinid Medersa & Sunset Cruise",
+        area: "Bouregreg Estuary & Salé Medina",
+        lat: 34.0398, lng: -6.8273,
+        desc: "Cross the river in a traditional wooden flouka rowboat to visit the carved-cedar 14th-century Medersa of Abu al-Hasan in Salé, then row back along the river during the 17:26 sunset.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Medersa+Abou+El+Hassan+Sale"
+      },
+      {
+        id: "s16", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "17:35", title: "Evening Drinks Aboard Le Dhow",
+        area: "Quai de Bouregreg, Rabat",
+        lat: 34.0285, lng: -6.8318,
+        desc: "Step directly off the river boat onto the upper deck of the vintage wooden ship moored beneath the illuminated Kasbah walls.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Le+Dhow+Rabat"
+      },
+      {
+        id: "s17", day: "day2", dayTitle: "Monday, Dec 21 — Rabat Landmarks, Kasbah & Salé",
+        time: "20:00", title: "Dinner at Dar Zaki",
+        area: "23 Rue Moulay Brahim, Old Medina",
+        lat: 34.0262, lng: -6.8375,
+        desc: "Intimate 18th-century Medina house serving à la carte Rbati Chicken & Almond Pastilla, fine-semolina couscous, and slow-braised lamb shank with plums.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Dar+Zaki+Medina+Rabat"
+      },
+
+      // TUESDAY, DEC 22 — CASABLANCA
+      {
+        id: "s18", day: "day3", dayTitle: "Tuesday, Dec 22 — Casablanca Coastline & Cinema Night",
+        time: "09:30", title: "Morning Train to Casa Voyageurs & Bag Drop",
+        area: "Gare Casa Voyageurs, Casablanca",
+        lat: 33.5898, lng: -7.5905,
+        desc: "Take the 55-minute train from Rabat Ville to Casa Voyageurs and drop your luggage at your hotel or apartment just outside the station.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Gare+Casa+Voyageurs+Casablanca"
+      },
+      {
+        id: "s19", day: "day3", dayTitle: "Tuesday, Dec 22 — Casablanca Coastline & Cinema Night",
+        time: "11:30", title: "Garden Lunch at La Sqala",
+        area: "Boulevard des Almohades, Casablanca",
+        lat: 33.6027, lng: -7.6192,
+        desc: "Sunny Andalusian garden tucked behind the 18th-century Portuguese sea bastion walls and cannons, serving Moroccan salads, tagines, and seafood pastilla.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=La+Sqala+Casablanca"
+      },
+      {
+        id: "s20", day: "day3", dayTitle: "Tuesday, Dec 22 — Casablanca Coastline & Cinema Night",
+        time: "13:30", title: "Hassan II Mosque & Asr Prayer (15:09)",
+        area: "Boulevard de la Corniche, Casablanca",
+        lat: 33.6085, lng: -7.6327,
+        desc: "Walk the oceanfront marble esplanade, optionally join the 14:00 guided visit of the underground lotus-flower ablution halls, and pray Asr at 15:09 inside the main prayer hall over the Atlantic.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Hassan+II+Mosque+Casablanca"
+      },
+      {
+        id: "s21", day: "day3", dayTitle: "Tuesday, Dec 22 — Casablanca Coastline & Cinema Night",
+        time: "15:50", title: "Sunset at Le Cabestan or Le Petit Rocher",
+        area: "Phare d'El Hank, Casablanca",
+        lat: 33.6095, lng: -7.6548,
+        desc: "Oceanfront terrace perched on the rocks beneath the El Hank lighthouse for drinks and starters as the sun sets into the Atlantic at 17:32.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Le+Cabestan+Ocean+View+Casablanca"
+      },
+      {
+        id: "s22", day: "day3", dayTitle: "Tuesday, Dec 22 — Casablanca Coastline & Cinema Night",
+        time: "18:30", title: "Dinner at Rick's Café (First Seating)",
+        area: "248 Boulevard Sour Jdid, Casablanca",
+        lat: 33.6052, lng: -7.6204,
+        desc: "Candlelit 1930s courtyard mansion with curved arches, brass lamps, and live piano music during the 18:30–20:15 dinner seating.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Ricks+Cafe+Casablanca",
+        link: "https://www.rickscafe.ma/en/reservation/",
+        linkText: "Table Reservation"
+      },
+      {
+        id: "s23", day: "day3", dayTitle: "Tuesday, Dec 22 — Casablanca Coastline & Cinema Night",
+        time: "21:00", title: "Avengers: Doomsday (4D E-Motion) at Megarama",
+        area: "Boulevard de la Corniche, Ain Diab",
+        lat: 33.5960, lng: -7.6708,
+        desc: "Evening 4D E-Motion screening at Megarama Casablanca from 21:00 to 23:30.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Cinema+Megarama+Ain+Diab+Casablanca",
+        link: "https://casablanca.megarama.ma/#showsession?id=emsm059800342805",
+        linkText: "21:00 Session"
+      },
+      {
+        id: "s24", day: "day3", dayTitle: "Tuesday, Dec 22 — Casablanca Coastline & Cinema Night",
+        time: "23:30", title: "Late-Night Walk Along Ain Diab Corniche",
+        area: "Ain Diab Promenade, Casablanca",
+        lat: 33.5975, lng: -7.6685,
+        desc: "Step out of the cinema onto the lit-up Ain Diab beach boardwalk to explore the oceanfront cafés and late-night promenade.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Boulevard+de+la+Corniche+Ain+Diab+Casablanca"
+      },
+
+      // WEDNESDAY, DEC 23 — CASABLANCA TO TANGIER
+      {
+        id: "s25", day: "day4", dayTitle: "Wednesday, Dec 23 — Quartier Habous & Al Boraq to Tangier",
+        time: "10:15", title: "Quartier Habous Souvenir Shopping & Pâtisserie Bennis",
+        area: "Quartier Habous, Casablanca",
+        lat: 33.5786, lng: -7.6062,
+        desc: "Spend the morning browsing stone-arched souks for leather babouches, engraved brassware, spices, fresh stone-ground Amlou, the olive souk, Mahkama du Pacha, and almond pastries at Pâtisserie Bennis Habous (since 1930).",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Quartier+Habous+Casablanca"
+      },
+      {
+        id: "s26", day: "day4", dayTitle: "Wednesday, Dec 23 — Quartier Habous & Al Boraq to Tangier",
+        time: "12:45", title: "Seafood Grill at Marché Central & Place Mohammed V",
+        area: "Boulevard Mohammed V, Casablanca",
+        lat: 33.5945, lng: -7.6138,
+        desc: "Select fresh Atlantic fish, calamari, and prawns at the central fish market stalls to have charcoal-grilled to order, followed by a short walk through Art Deco Place Mohammed V.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Marche+Central+Casablanca"
+      },
+      {
+        id: "s27", day: "day4", dayTitle: "Wednesday, Dec 23 — Quartier Habous & Al Boraq to Tangier",
+        time: "15:00 / 16:00", title: "Al Boraq High-Speed Train to Tangier",
+        area: "Casa Voyageurs to Gare Tanger Ville",
+        lat: 35.7715, lng: -5.7862,
+        desc: "Ride the T1 Tramway 8 minutes back to Casa Voyageurs, pick up your bags, and board the 15:00 Al Boraq (arrives 17:17) or 16:00 Al Boraq (arrives 18:10) to Tangier.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Gare+Tanger+Ville",
+        link: "https://www.oncf-voyages.ma",
+        linkText: "ONCF Tickets"
+      },
+      {
+        id: "s28", day: "day4", dayTitle: "Wednesday, Dec 23 — Quartier Habous & Al Boraq to Tangier",
+        time: "17:35 / 18:25", title: "Check-In at Appart-Hôtel Flamant Rose",
+        area: "Rue Omar Ben Abdelaziz & Rue Ibn Aajeroume, Tangier",
+        lat: 35.7710, lng: -5.8045,
+        desc: "Six-minute taxi ride from Gare Tanger Ville. Settle into your Tangier base, located a 10-minute walk from the Corniche.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Appart-Hotel+Flamant+Rose+Tangier"
+      },
+      {
+        id: "s29", day: "day4", dayTitle: "Wednesday, Dec 23 — Quartier Habous & Al Boraq to Tangier",
+        time: "19:00", title: "Evening Stroll: Tangier Corniche & Tanja Marina Bay",
+        area: "Avenue Mohammed VI, Tangier",
+        lat: 35.7832, lng: -5.8065,
+        desc: "Walk along the palm-lined seaside promenade to Tanja Marina Bay overlooking the yacht harbor and the illuminated fortress walls.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Tanja+Marina+Bay+Tangier"
+      },
+      {
+        id: "s30", day: "day4", dayTitle: "Wednesday, Dec 23 — Quartier Habous & Al Boraq to Tangier",
+        time: "20:30", title: "Dinner at Restaurant Kebdani",
+        area: "58 Rue Dar Baroud, Tangier Medina",
+        lat: 35.7852, lng: -5.8105,
+        desc: "Six minutes on foot up from the Marina into the lower Medina. Traditional Moroccan kitchen serving tagines, couscous, pastilla, and charcoal grills.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Kebdani+Tangier"
+      },
+
+      // THURSDAY, DEC 24 — TANGIER COAST
+      {
+        id: "s31", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
+        time: "08:30", title: "Collect Rental Car",
+        area: "Central Tangier",
+        lat: 35.7710, lng: -5.8045,
+        desc: "Pick up the car for Thursday's coastal drive and Friday's road trip to Chefchaouen.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Appart-Hotel+Flamant+Rose+Tangier"
+      },
+      {
+        id: "s32", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
+        time: "09:30", title: "Breakfast at Café Le Mirage",
+        area: "Rond-Point de Rmilat, Avenue Mokhtar Gazoulit",
+        lat: 35.7892, lng: -5.8548,
+        desc: "Situated right at the Rmilat roundabout at the entrance to Parc Perdicaris. Park here for morning breakfast and pastries before walking into the forest.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Cafe+Le+Mirage+Rmilat+Tangier"
+      },
+      {
+        id: "s33", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
+        time: "10:45", title: "Walk Around Parc Rmilat (Parc Perdicaris)",
+        area: "Rmilat, Tangier",
+        lat: 35.7924, lng: -5.8565,
+        desc: "Shaded eucalyptus and pine trails overlooking the Strait of Gibraltar, the Spanish coast, and the historic Château Perdicaris.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Parc+Perdicaris+Rmilat+Tangier"
+      },
+      {
+        id: "s34", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
+        time: "12:15", title: "Cap Spartel",
+        area: "Cap Spartel, Tangier",
+        lat: 35.7922, lng: -5.9242,
+        desc: "The northwestern promontory of Africa where the waters of the Atlantic Ocean and the Mediterranean Sea meet beneath the 1864 lighthouse.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Cap+Spartel+Tangier"
+      },
+      {
+        id: "s35", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
+        time: "13:30", title: "Grottes d'Hercule & Plage Achakkar",
+        area: "Achakkar Coast, Tangier",
+        lat: 35.7598, lng: -5.9392,
+        desc: "Explore the sea-carved limestone caves opening onto the Atlantic waves in the shape of Africa, followed by a walk along sandy Plage Achakkar.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Hercules+Caves+Tangier"
+      },
+      {
+        id: "s36", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
+        time: "16:00", title: "Mint Tea & Parchisi at Café Hafa",
+        area: "quartier Marshan, Tangier",
+        lat: 35.7912, lng: -5.8219,
+        desc: "Historic 1921 terraced cliffside café overlooking the Strait of Gibraltar. Play Parchisi over hot mint tea through golden hour and the 17:18 sunset.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Cafe+Hafa+Tangier"
+      },
+      {
+        id: "s37", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
+        time: "19:30", title: "Dinner at Chez Hassan Bab Kasbah, Al Maimouni, or El Morocco Club",
+        area: "Bab Kasbah & Medina, Tangier",
+        lat: 35.7868, lng: -5.8142,
+        desc: "Ten minutes from Café Hafa into the Kasbah and Medina: choose between charcoal-grilled skewers and tagines at Chez Hassan Bab Kasbah, rooftop dining at Restaurant Al Maimouni, or El Morocco Club / La Muralla / Aux 3 Portes.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Chez+Hassan+Bab+Kasbah+Tangier"
+      },
+      {
+        id: "s38", day: "day5", dayTitle: "Thursday, Dec 24 — Rmilat, Cap Spartel, Hercules Caves & Hafa",
+        time: "22:00", title: "Late-Night Coffee & Ice Cream at RR Ice",
+        area: "Avenue Mohammed VI (Corniche), Tangier",
+        lat: 35.7745, lng: -5.7995,
+        desc: "End the evening near Appart-Hôtel Flamant Rose with coffee, waffles, crêpes, and artisanal gelato along the Corniche.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=RR+Ice+Corniche+Tangier"
+      },
+
+      // FRIDAY, DEC 25 — CHEFCHAOUEN
+      {
+        id: "s39", day: "day6", dayTitle: "Friday, Dec 25 — Chefchaouen & Jumu'ah Prayer",
+        time: "08:30", title: "Breakfast & Drive Through the Rif Mountains to Chefchaouen",
+        area: "Tangier to Chefchaouen (2 Hours)",
+        lat: 35.1682, lng: -5.2652,
+        desc: "Have breakfast in Tangier and take the scenic two-hour mountain drive to Chefchaouen, parking at Bab El Ain / Outa El Hammam at the entrance to the Medina by 10:45.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Place+Outa+El+Hammam+Chefchaouen"
+      },
+      {
+        id: "s40", day: "day6", dayTitle: "Friday, Dec 25 — Chefchaouen & Jumu'ah Prayer",
+        time: "10:45", title: "Morning Walk Through the Blue Medina Alleys",
+        area: "Callejon El Asri & Place El Haouta, Chefchaouen",
+        lat: 35.1691, lng: -5.2642,
+        desc: "Explore the cobalt-blue alleys of Callejon El Asri, the tiled fountain of Place El Haouta, and Sidi Bouchouka in the calm morning light before Jumu'ah.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Place+El+Haouta+Chefchaouen"
+      },
+      {
+        id: "s40b", day: "day6", dayTitle: "Friday, Dec 25 — Chefchaouen & Jumu'ah Prayer",
+        time: "12:15", title: "Jumu'ah Prayer at the 1471 Grand Mosque (Al-Masjid Al-A'dam)",
+        area: "Plaza Uta el-Hammam, Chefchaouen",
+        lat: 35.1686, lng: -5.2635,
+        desc: "Pray Friday Jumu'ah (Adhan ~12:25) inside Chefchaouen's historic 15th-century Grand Mosque founded in 1471 by Moulay Ali Ben Rached, famous for its rare Andalusian octagonal minaret and arched prayer hall.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Grand+Mosque+Chefchaouen"
+      },
+      {
+        id: "s41", day: "day6", dayTitle: "Friday, Dec 25 — Chefchaouen & Jumu'ah Prayer",
+        time: "13:20", title: "Post-Jumu'ah Friday Couscous & Tagine Lunch at Beldi Bab Ssour or Sofia",
+        area: "5 Rue El Kharrazin / Bab El Ain, Chefchaouen",
+        lat: 35.1695, lng: -5.2628,
+        desc: "Step out of Jumu'ah prayer for traditional Friday Couscous, beef mrouzia tagine with raisins, kefta-egg tagine, chicken pastilla, and local goat yogurt drizzled with date and carob syrup.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Beldi+Bab+Ssour+Chefchaouen"
+      },
+      {
+        id: "s42", day: "day6", dayTitle: "Friday, Dec 25 — Chefchaouen & Jumu'ah Prayer",
+        time: "14:35", title: "1471 Kasbah Fortress, Wood-Fired Bread & Ras El Maa Waterfall",
+        area: "Kasbah to Ras El Maa, Chefchaouen",
+        lat: 35.1704, lng: -5.2597,
+        desc: "Once the Medina shops reopen after prayer, climb the 15th-century Kasbah tower, pick up warm wood-fired ferran bread with fresh Riffian goat cheese (jben) and honey, and sit by the mountain stream at Ras El Maa waterfall.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Ras+El+Maa+Waterfall+Chefchaouen"
+      },
+      {
+        id: "s43", day: "day6", dayTitle: "Friday, Dec 25 — Chefchaouen & Jumu'ah Prayer",
+        time: "16:15", title: "Sunset Walk to the Spanish Mosque (Mosquée Bouzaafar)",
+        area: "East Hilltop Trail, Chefchaouen",
+        lat: 35.1678, lng: -5.2552,
+        desc: "Follow the 20-minute hillside path from Ras El Maa up to the Spanish Mosque viewpoint to watch the 17:22 sunset over the blue Medina and Rif peaks.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Spanish+Mosque+Chefchaouen"
+      },
+      {
+        id: "s44", day: "day6", dayTitle: "Friday, Dec 25 — Chefchaouen & Jumu'ah Prayer",
+        time: "18:00", title: "Return Drive to Tangier & Car Drop-Off",
+        area: "Chefchaouen to Tangier",
+        lat: 35.7710, lng: -5.8045,
+        desc: "Drive two hours back to Tangier and return the rental car for a car-free final day in the Medina.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Appart-Hotel+Flamant+Rose+Tangier"
+      },
+
+      // SATURDAY, DEC 26 — TANGIER MEDINA & KASBAH
+      {
+        id: "s45", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
+        time: "09:45", title: "Grand Socco, Mendoubia Gardens & Cinéma Rif",
+        area: "Place du 9 Avril 1947, Tangier",
+        lat: 35.7839, lng: -5.8129,
+        desc: "Start at Grand Socco and the banyan trees of Parc de la Mendoubia, then sit for morning coffee or mint tea inside the 1938 Art Deco Cinémathèque de Tanger (Cinéma Rif).",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Cinema+Rif+Grand+Socco+Tangier"
+      },
+      {
+        id: "s46", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
+        time: "11:15", title: "Tangier American Legation Museum & Petit Socco",
+        area: "8 Rue d'Amérique, Tangier Medina",
+        lat: 35.7831, lng: -5.8102,
+        desc: "Explore the five-story Moorish courtyard mansion of the historic American Legation and its Paul Bowles wing, then walk through Petit Socco and Café Tingis.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Tangier+American+Legation+Museum"
+      },
+      {
+        id: "s47", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
+        time: "12:30", title: "Lunch at Restaurant Al Maimouni or Chez Hassan Bab Kasbah",
+        area: "24 Rue Es-Siaghine / 8 Rue de la Kasbah",
+        lat: 35.7836, lng: -5.8109,
+        desc: "Midday Moroccan meal in the Medina or at the Kasbah gate, two minutes on foot from Atelier 15.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Restaurant+Al+Maimouni+Tangier"
+      },
+      {
+        id: "s47b", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
+        time: "14:00 – 15:30", title: "Hands-On Creative Workshop at Atelier 15",
+        area: "15 Rue El Jadida (Calle Nueva), Old Medina",
+        lat: 35.7856, lng: -5.8121,
+        desc: "A 1h30 hands-on zellige tilework, painting, or pottery session in the Old Medina where each person creates and leaves with their own handcrafted piece.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Atelier+15+Rue+El+Jadida+Tangier",
+        link: "https://wa.me/212606727012",
+        linkText: "WhatsApp Booking (+212 606-727012)"
+      },
+      {
+        id: "s48", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
+        time: "15:35", title: "Ibn Battouta Memorial & Kasbah Bab Bhar Viewpoint",
+        area: "Place de la Kasbah, Tangier",
+        lat: 35.7888, lng: -5.8124,
+        desc: "Four-minute walk uphill from Atelier 15 past the tomb of 14th-century explorer Ibn Battouta to the Bab Bhar sea gate overlooking the Strait of Gibraltar.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Kasbah+Museum+Tangier"
+      },
+      {
+        id: "s49", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
+        time: "16:15", title: "Sunset at Le Salon Bleu & Macondo",
+        area: "Kasbah Ramparts, Tangier",
+        lat: 35.7890, lng: -5.8122,
+        desc: "Take in panoramic views over the Bay of Tangier from the high rampart terrace of Le Salon Bleu before sunset, and stroll three minutes to Macondo's rooftop terrace through the 17:19 sunset.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Le+Salon+Bleu+Tangier"
+      },
+      {
+        id: "s50", day: "day7", dayTitle: "Saturday, Dec 26 — Grand Socco, Medina, Atelier 15 & Kasbah Sunset",
+        time: "20:00", title: "Farewell Dinner at El Morocco Club, Aux 3 Portes, or La Muralla",
+        area: "Place du Tabor, Kasbah",
+        lat: 35.7882, lng: -5.8138,
+        desc: "Final evening dinner in the historic Kasbah quarter.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=El+Morocco+Club+Tangier"
+      },
+
+      // SUNDAY, DEC 27 — RETURN TO RABAT AIRPORT
+      {
+        id: "s51", day: "day8", dayTitle: "Sunday, Dec 27 — Morning Train to Rabat & Flight Home",
+        time: "09:00", title: "Al Boraq Train #2013: Gare Tanger Ville to Gare Rabat-Agdal",
+        area: "Gare Tanger Ville",
+        lat: 35.7715, lng: -5.7862,
+        desc: "Direct morning high-speed train departing Tangier at 09:00 and arriving at Gare Rabat-Agdal at 10:22 (1 hour 22 minutes).",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Gare+Tanger+Ville",
+        link: "https://www.oncf-voyages.ma",
+        linkText: "ONCF Tickets"
+      },
+      {
+        id: "s52", day: "day8", dayTitle: "Sunday, Dec 27 — Morning Train to Rabat & Flight Home",
+        time: "10:55", title: "ALSA Airport Express Bus (Line AE) to Rabat-Salé Airport",
+        area: "Gare Rabat-Agdal / Gare Rabat-Ville",
+        lat: 34.0019, lng: -6.8562,
+        desc: "Board the 10:55 Airport Express Bus outside Gare Rabat-Agdal (also stops at Gare Rabat-Ville around 11:07) using your return ticket from Day 1, arriving at Rabat-Salé Airport around 11:40.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Gare+Rabat+Agdal",
+        link: "https://www.alsa.ma/rabat/navette-aeroport-rabat",
+        linkText: "Bus Timetable"
+      },
+      {
+        id: "s53", day: "day8", dayTitle: "Sunday, Dec 27 — Morning Train to Rabat & Flight Home",
+        time: "14:05", title: "Ryanair FR 163 Departure to Dublin",
+        area: "Rabat-Salé Airport (RBA)",
+        lat: 34.0515, lng: -6.7515,
+        desc: "Arriving at 11:40 provides over two hours for bag drop and security before the 14:05 departure.",
+        gmaps: "https://www.google.com/maps/search/?api=1&query=Rabat-Sale+Airport"
+      }
+    ];
+
+    let currentDay = "all";
+    let activeId = STOPS[0].id;
+
+    const map = L.map("map", { zoomControl: true }).setView([34.5, -6.5], 7);
+    const primaryTiles = L.tileLayer("https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+      maxZoom: 20,
+      subdomains: ["mt0", "mt1", "mt2", "mt3"],
+      attribution: "&copy; Map data"
+    }).addTo(map);
+
+    let fallbackLoaded = false;
+    primaryTiles.on("tileerror", () => {
+      if (!fallbackLoaded) {
+        fallbackLoaded = true;
+        L.tileLayer(
+          "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+          { maxZoom: 19, attribution: "&copy; Esri" }
+        ).addTo(map);
+      }
+    });
+
+    const markersLayer = L.layerGroup().addTo(map);
+    const routesLayer = L.layerGroup().addTo(map);
+    const markerMap = {};
+
+    function getVisibleStops() {
+      return STOPS.filter((s) => currentDay === "all" || s.day === currentDay);
+    }
+
+    function render() {
+      const meta = DAY_META[currentDay] || DAY_META.all;
+      document.getElementById("summaryTitle").textContent = meta.title;
+      document.getElementById("summaryCity").textContent = meta.city;
+      document.getElementById("summaryTimes").innerHTML = meta.times
+        .map((t) => `<span>${t}</span>`)
+        .join("");
+
+      const list = document.getElementById("listScroll");
+      markersLayer.clearLayers();
+      routesLayer.clearLayers();
+      Object.keys(markerMap).forEach((k) => delete markerMap[k]);
+
+      const stops = getVisibleStops();
+      let html = "";
+      let lastDayTitle = "";
+      let dayCounter = 0;
+
+      stops.forEach((s) => {
+        if (s.dayTitle !== lastDayTitle) {
+          if (lastDayTitle !== "") html += `</div>`;
+          lastDayTitle = s.dayTitle;
+          dayCounter = 0;
+          if (currentDay === "all") {
+            html += `<div class="group-header">${s.dayTitle}</div>`;
+          }
+          html += `<div class="timeline-list">`;
+        }
+        dayCounter += 1;
+        const displayNum = dayCounter;
+        const active = s.id === activeId;
+
+        html += `
+          <article class="stop-card ${active ? "active" : ""}" data-id="${s.id}" id="item-${s.id}">
+            <div class="stop-header">
+              <div class="stop-heading-group">
+                <span class="stop-index">${displayNum}</span>
+                <div class="stop-titles">
+                  <h3 class="stop-title">${s.title}</h3>
+                  <span class="stop-area">${s.area}</span>
+                </div>
+              </div>
+              <span class="stop-time mono">${s.time}</span>
+            </div>
+            <p class="stop-body">${s.desc}</p>
+            <div class="stop-footer">
+              <a href="${s.gmaps}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Directions ↗</a>
+              ${
+                s.link
+                  ? `<a href="${s.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${s.linkText} ↗</a>`
+                  : ""
+              }
+            </div>
+          </article>
+        `;
+
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="map-dot ${active ? "active-dot" : ""}" id="dot-${s.id}">${displayNum}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13],
+          popupAnchor: [0, -14]
+        });
+
+        const m = L.marker([s.lat, s.lng], { icon }).addTo(markersLayer);
+        m.bindPopup(`
+          <div class="clean-popup">
+            <div class="p-meta mono">Stop ${displayNum} • ${s.time}</div>
+            <h4>${s.title}</h4>
+            <p>${s.desc}</p>
+            <a href="${s.gmaps}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+          </div>
+        `);
+        m.on("click", () => selectStop(s.id, true));
+        markerMap[s.id] = { marker: m, stop: s, displayNum };
+      });
+
+      if (stops.length) html += `</div>`;
+      list.innerHTML = html;
+
+      const accent = getComputedStyle(document.documentElement).getPropertyValue("--cp-accent").trim() || "#b11f4b";
+      ["day1", "day2", "day3", "day4", "day5", "day6", "day7", "day8"].forEach((d) => {
+        const pts = stops.filter((s) => s.day === d).map((s) => [s.lat, s.lng]);
+        if (pts.length > 1) {
+          L.polyline(pts, { color: accent, weight: 2.2, opacity: 0.55 }).addTo(routesLayer);
+        }
+      });
+
+      list.querySelectorAll(".stop-card").forEach((el) => {
+        el.addEventListener("click", () => selectStop(el.getAttribute("data-id"), false));
+      });
+
+      updateCounter();
+    }
+
+    function updateCounter() {
+      const stops = getVisibleStops();
+      const idx = stops.findIndex((s) => s.id === activeId);
+      document.getElementById("stopCounter").textContent =
+        idx >= 0 ? `Stop ${idx + 1} of ${stops.length}` : `${stops.length} stops`;
+    }
+
+    function selectStop(id, scroll) {
+      activeId = id;
+      document.querySelectorAll(".stop-card").forEach((el) => {
+        el.classList.toggle("active", el.getAttribute("data-id") === id);
+      });
+      document.querySelectorAll(".map-dot").forEach((el) => {
+        el.classList.toggle("active-dot", el.id === `dot-${id}`);
+      });
+      const entry = markerMap[id];
+      if (entry) {
+        map.flyTo([entry.stop.lat, entry.stop.lng], 15, { duration: 0.5 });
+        entry.marker.openPopup();
+      }
+      if (scroll) {
+        const item = document.getElementById(`item-${id}`);
+        if (item) item.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      updateCounter();
+    }
+
+    function stepStop(delta) {
+      const stops = getVisibleStops();
+      if (!stops.length) return;
+      const idx = stops.findIndex((s) => s.id === activeId);
+      const nextIdx = (idx + delta + stops.length) % stops.length;
+      selectStop(stops[nextIdx].id, true);
+    }
+
+    function fitMap() {
+      const stops = getVisibleStops();
+      if (!stops.length) return;
+      map.flyToBounds(L.latLngBounds(stops.map((s) => [s.lat, s.lng])), {
+        padding: [45, 45],
+        maxZoom: 14,
+        duration: 0.6
+      });
+    }
+
+    document.querySelectorAll(".day-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".day-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentDay = btn.getAttribute("data-day");
+        const visible = getVisibleStops();
+        if (visible.length) activeId = visible[0].id;
+        render();
+        fitMap();
+      });
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => stepStop(-1));
+    document.getElementById("btnNext").addEventListener("click", () => stepStop(1));
+    document.getElementById("btnFit").addEventListener("click", fitMap);
+
+    document.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const city = btn.getAttribute("data-jump");
+        const views = {
+          rabat: { center: [34.022, -6.83], zoom: 14 },
+          casa: { center: [33.595, -7.625], zoom: 13 },
+          tangier: { center: [35.782, -5.825], zoom: 13 },
+          chef: { center: [35.169, -5.262], zoom: 15 }
+        };
+        if (views[city]) map.flyTo(views[city].center, views[city].zoom, { duration: 0.6 });
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        stepStop(1);
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepStop(-1);
+      }
+    });
+
+    render();
+    fitMap();
+  </script>
+</body>
+</html>
